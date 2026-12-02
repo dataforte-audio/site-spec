@@ -114,10 +114,9 @@ export const presetsSchema = z
         /** Normalised parameter values, keyed by parameter symbol. */
         values: z.record(z.string(), z.number()).default({}),
         /** Where the setting comes from: manual, article, artist, house. */
-        source: z.string().max(200).optional(),
+        source: z.string().max(400).optional(),
         artist: z.string().max(60).optional(),
-        song: z.string().max(80).optional(),
-        image: imagePath.optional()
+        song: z.string().max(80).optional()
       })
       .strict()
   )

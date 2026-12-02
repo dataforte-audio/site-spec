@@ -64,7 +64,9 @@ It is the page's URL slug and must never change.
 ### presets.json
 
 Generated from the repo's own preset source (the same file `make presets`
-already reads), so the site's preset gallery cannot drift from the plugin:
+already reads), so the site's preset table cannot drift from the plugin. The
+site prints them as a table — one row per preset — rather than rendering an
+image each:
 
 ```json
 [
@@ -73,8 +75,7 @@ already reads), so the site's preset gallery cannot drift from the plugin:
     "values": { "rate": 3.2, "range": 6.0, "color": 4.1 },
     "source": "Animals, Pink Floyd, 1977",
     "artist": "David Gilmour",
-    "song": "Dogs",
-    "image": "images/preset-gilmour-animals.png"
+    "song": "Dogs"
   }
 ]
 ```
