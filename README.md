@@ -91,7 +91,7 @@ already reads), so the site's preset gallery cannot drift from the plugin:
 
 ```bash
 # in a plugin repo
-npx --yes github:dataforte-audio/site-spec#v1 site-check site
+npx --yes -p "github:dataforte-audio/site-spec#v1" site-check site
 
 # in the aggregator
 npm i github:dataforte-audio/site-spec#v1

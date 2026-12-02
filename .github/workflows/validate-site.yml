@@ -29,7 +29,7 @@ jobs:
           node-version: 22
 
       - name: Validate site fragment
-        run: npx --yes github:dataforte-audio/site-spec#v1 site-check "${{ inputs.directory }}" --json
+        run: npx --yes -p "github:dataforte-audio/site-spec#v1" site-check "${{ inputs.directory }}" --json
 
       - name: Check generated images are current
         # `make site-check` is opt-in: plugins that generate art in-repo can
