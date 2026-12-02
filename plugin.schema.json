@@ -1,0 +1,226 @@
+{
+  "$id": "https://raw.githubusercontent.com/dataforte-audio/site-spec/v1/plugin.schema.json",
+  "title": "Dataforte plugin site fragment",
+  "description": "site/plugin.json — the style-neutral page data a plugin repo publishes for the Dataforte site.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,31}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "status": {
+      "default": "stable",
+      "type": "string",
+      "enum": [
+        "stable",
+        "beta",
+        "experimental",
+        "archived"
+      ]
+    },
+    "categories": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "overdrive",
+          "distortion",
+          "fuzz",
+          "boost",
+          "compressor",
+          "modulation",
+          "delay",
+          "reverb",
+          "eq-filter",
+          "pitch-octave",
+          "amp-cab",
+          "midi",
+          "instrument",
+          "utility"
+        ]
+      }
+    },
+    "tags": {
+      "default": [],
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+      }
+    },
+    "features": {
+      "default": [],
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "based_on": {
+      "type": "object",
+      "properties": {
+        "circuit": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1950,
+          "maximum": 2100
+        },
+        "maker": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "hero": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._\\-/]+$"
+    },
+    "hero_alt": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "gallery": {
+      "default": [],
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9._\\-/]+$"
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "image"
+        ]
+      }
+    },
+    "demos": {
+      "default": [],
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9._\\-/]+$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "preset": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "file",
+          "title"
+        ]
+      }
+    },
+    "presets_file": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+\\.json$"
+    },
+    "attribution": {
+      "default": [],
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "name",
+          "license"
+        ]
+      }
+    },
+    "links": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "docs": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "issues": {
+          "type": "string",
+          "format": "uri"
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "tagline",
+    "categories",
+    "hero"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

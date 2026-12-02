@@ -1,0 +1,42 @@
+name: validate-site
+
+# Reusable workflow: validate a plugin repository's site/ fragment.
+#
+#   jobs:
+#     validate:
+#       uses: dataforte-audio/site-spec/.github/workflows/validate-site.yml@v1
+
+on:
+  workflow_call:
+    inputs:
+      directory:
+        description: Directory holding plugin.json
+        type: string
+        required: false
+        default: site
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate site fragment
+        run: npx --yes github:dataforte-audio/site-spec#v1 site-check "${{ inputs.directory }}" --json
+
+      - name: Check generated images are current
+        # `make site-check` is opt-in: plugins that generate art in-repo can
+        # make it fail when a committed render is out of date.
+        run: |
+          if grep -qx 'site-check:' Makefile; then
+            make site-check
+          else
+            echo "no site-check target; skipping render freshness check"
+          fi

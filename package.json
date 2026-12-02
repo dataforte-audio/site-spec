@@ -1,0 +1,34 @@
+{
+  "name": "@dataforte/site-spec",
+  "version": "1.0.0",
+  "description": "Content contract for Dataforte plugin sites: schema, taxonomy and validator",
+  "type": "module",
+  "license": "MIT",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": "./src/index.js",
+    "./taxonomy": "./src/taxonomy.js",
+    "./plugin.schema.json": "./plugin.schema.json",
+    "./presets.schema.json": "./presets.schema.json"
+  },
+  "bin": {
+    "site-check": "./bin/site-check.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "plugin.schema.json",
+    "presets.schema.json",
+    "README.md"
+  ],
+  "scripts": {
+    "schema": "node scripts/gen-schema.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "zod": "^4.1.12"
+  }
+}
