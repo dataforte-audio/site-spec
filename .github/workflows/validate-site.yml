@@ -31,14 +31,10 @@ jobs:
       - name: Validate site fragment
         run: npx --yes -p "github:dataforte-audio/site-spec#v1" site-check "${{ inputs.directory }}" --json
 
-      - name: Install render dependencies
-        # `make site-check` re-renders the committed images from the plugin's
-        # own artwork; that needs cairo on a bare runner.
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev
-
-      - name: Check generated images are current
-        # `make site-check` is opt-in: plugins that generate art in-repo can
-        # make it fail when a committed render is out of date.
+      - name: Check generated assets are current
+        # `make site-check` is opt-in: plugins that generate art in-repo
+        # compare their committed fragment's input digest, so it needs no
+        # cairo and cannot fail on rendering differences between platforms.
         run: |
           if grep -qE '^site-check:' Makefile; then
             make site-check
