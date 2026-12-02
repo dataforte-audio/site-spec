@@ -35,7 +35,7 @@ jobs:
         # `make site-check` is opt-in: plugins that generate art in-repo can
         # make it fail when a committed render is out of date.
         run: |
-          if grep -qx 'site-check:' Makefile; then
+          if grep -qE '^site-check:' Makefile; then
             make site-check
           else
             echo "no site-check target; skipping render freshness check"
